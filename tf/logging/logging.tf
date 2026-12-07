@@ -132,6 +132,17 @@ resource "google_logging_project_exclusion" "gke_system_noise" {
         (jsonPayload.message:"Cilium agent healthz check failed" OR jsonPayload.message:"cni plugin not initialized")
       EOT
     }
+    opentelemetry_collector_readiness_probe = {
+      description = "GKE-managed opentelemetry-collector readiness probe races startup on every new pod"
+      filter      = <<-EOT
+        logName:"events"
+        jsonPayload.reason="Unhealthy"
+        jsonPayload.involvedObject.namespace="gke-managed-otel"
+        jsonPayload.involvedObject.name:"opentelemetry-collector"
+        jsonPayload.message:"Readiness probe failed"
+        jsonPayload.message:":13133/"
+      EOT
+    }
   }
 
   project     = var.project.project_id
