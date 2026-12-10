@@ -40,7 +40,11 @@ locals {
   }
 
   # role => members
-  bindings = {
+  bindings = merge({
     for role, agents in merge(values(local.active_service_agent_roles)...) : role => agents[*].member
-  }
+    }, {
+    "roles/editor" = [
+      "serviceAccount:${var.project.number}@cloudservices.gserviceaccount.com",
+    ]
+  })
 }
