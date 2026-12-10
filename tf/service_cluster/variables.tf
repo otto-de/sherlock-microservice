@@ -31,7 +31,7 @@ variable "ip_allocation_policy" {
   type = object({
     stack_type = string
   })
-  default = null
+  default  = null
   nullable = true
 }
 
@@ -55,9 +55,9 @@ variable "private_ipv6_google_access" {
 The desired state of IPv6 connectivity to Google Services.
 By default, no private IPv6 access to or from Google Services (all access will be via IPv4).
 EOF
-  type    = string
-  nullable = true
-  default = null
+  type        = string
+  nullable    = true
+  default     = null
 }
 
 variable "release_channel_name" {
