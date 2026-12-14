@@ -104,6 +104,13 @@ resource "google_logging_project_exclusion" "gke_system_noise" {
         (jsonPayload.message:":10250/livez" OR jsonPayload.message:":10250/readyz" OR jsonPayload.message:"Readiness probe failed: HTTP probe failed with statuscode: 500")
       EOT
     }
+    network_plugin_not_ready = {
+      description = "Kubelet reports NetworkPluginNotReady until the CNI plugin is initialized on every new node"
+      filter      = <<-EOT
+        (jsonPayload.message:"cni plugin not initialized" OR textPayload:"cni plugin not initialized")
+          (jsonPayload.message:"NetworkPluginNotReady" OR textPayload:"NetworkPluginNotReady")
+      EOT
+    }
     node_cache_corefile_dump = {
       description = "node-cache prints its Corefile to stderr at startup, which Logging classifies as ERROR"
       filter      = <<-EOT
