@@ -11,6 +11,7 @@ module "defs" {
   enable_ml               = var.enable_ml
   enable_pubsub           = var.enable_pubsub
   enable_redis            = var.enable_redis
+  enable_workflows        = var.enable_workflows
   project                 = var.project
 }
 
