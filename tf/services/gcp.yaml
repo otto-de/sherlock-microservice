@@ -173,3 +173,9 @@ services:
         emails:
           - service-{project_number}@gcp-sa-vpcaccess.iam.gserviceaccount.com
   - name: workloadidentity
+  - name: workflows
+    createIdentity: true
+    agents:
+      - role: roles/workflows.serviceAgent
+        emails:
+          - service-{project_number}@gcp-sa-workflows.iam.gserviceaccount.com

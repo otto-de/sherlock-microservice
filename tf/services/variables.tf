@@ -43,6 +43,11 @@ variable "enable_redis" {
   default = false
 }
 
+variable "enable_workflows" {
+  type    = bool
+  default = false
+}
+
 variable "project" {
   type = object({
     name   = string

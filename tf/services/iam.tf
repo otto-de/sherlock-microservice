@@ -11,6 +11,7 @@ locals {
     ml               = var.enable_ml
     pubsub           = var.enable_pubsub
     redis            = var.enable_redis
+    workflows        = var.enable_workflows
   }
 
   # service name => service config, for all services enabled by the feature flags
