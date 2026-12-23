@@ -86,4 +86,13 @@ resource "google_container_cluster" "main" {
       rotation_interval = "120s"
     }
   }
+
+  secret_sync_config {
+    enabled = true
+
+    rotation_config {
+      enabled           = true
+      rotation_interval = "120s"
+    }
+  }
 }
