@@ -53,11 +53,9 @@ resource "google_container_cluster" "main" {
 
   deletion_protection = var.deletion_protection
 
-  protect_config {
-    workload_config {
-      audit_mode = "BASIC"
-    }
-    workload_vulnerability_mode = "BASIC"
+  security_posture_config {
+    mode               = "BASIC"
+    vulnerability_mode = "VULNERABILITY_BASIC"
   }
 
   private_ipv6_google_access = var.private_ipv6_google_access
